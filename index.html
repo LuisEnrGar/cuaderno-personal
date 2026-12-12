@@ -6,7 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0a1a3a">
-  <title>CUADERNO PERSONALIZADO</title>
+  <title>Agenda y Cuaderno GTU</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Caveat:wght@500;700&family=Comfortaa:wght@400;700&family=Courgette&family=Indie+Flower&family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&family=Reenie+Beanie&family=Sacramento&family=Special+Elite&family=Kalam&family=Gloria+Hallelujah&family=Shadows+Into+Light&family=Architects+Daughter&family=Permanent+Marker&family=Pacifico&family=Dancing+Script:wght@400;600&family=Satisfy&family=Handlee&family=Nanum+Pen+Script&family=Bangers&family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&family=Lora:wght@400;700&family=Cinzel:wght@400;600&family=Oswald:wght@400;600&family=Fredoka:wght@400;600&family=Roboto+Mono:wght@400;600&family=Lobster&family=Great+Vibes&family=Parisienne&family=Rock+Salt&family=Covered+By+Your+Grace&family=Just+Another+Hand&family=Cabin+Sketch&family=Baloo+2:wght@400;700&family=Poppins:wght@400;600&family=Montserrat:wght@400;600&family=Raleway:wght@400;600&family=Nunito:wght@400;700&family=Josefin+Sans:wght@400;600&family=Abril+Fatface&family=Righteous&family=Orbitron:wght@400;600&family=Chewy&family=Kaushan+Script&family=Rancho&family=Gochi+Hand&family=Schoolbell&family=Short+Stack&family=Zeyada&family=Homemade+Apple&family=Courier+Prime:wght@400;700&family=EB+Garamond:wght@400;600&family=Libre+Baskerville:wght@400;700&family=Space+Mono:wght@400;700&family=Pangolin&family=Itim&family=Neucha&family=Coming+Soon&family=Gaegu&family=Gamja+Flower&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -50,7 +50,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
 /* ====================== CUADERNO ====================== */
 
@@ -281,6 +281,9 @@
 
     .icons-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-height: 280px; overflow-y: auto; padding: 4px; }
     .icon-option-btn { background: rgba(var(--surface-rgb), 0.9); border: 1.5px solid rgba(var(--p-rgb), 0.3); border-radius: calc(14px * var(--rs)); height: 50px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.3rem; cursor: pointer; transition: all 0.2s; }
+    .icon-option-btn.suggested { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(var(--p-rgb), 0.35); position: relative; }
+    .icon-option-btn.suggested::after { content: "Sugerido"; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); font-size: 0.5rem; font-weight: 800; background: var(--primary); color: #fff; padding: 1px 5px; border-radius: 8px; letter-spacing: .02em; font-family: inherit; }
+    .icons-grid { padding-bottom: 10px; }
     .icon-option-btn:hover, .icon-option-btn.selected { background: var(--primary); color: #fff; border-color: #fff; transform: scale(1.05); }
 
     .signature-canvas-container { background: #fff; border-radius: calc(14px * var(--rs)); overflow: hidden; border: 2px solid var(--primary); touch-action: none; }
@@ -1687,7 +1690,7 @@ html.sw-auto-hidden #appSwitcher{transform:translateY(-135%)}
         <input type="text" id="newSubjectInput" class="form-input" placeholder="Nombre de la materia...">
         <div style="display:flex; gap:8px;">
           <button class="icon-selector-trigger" id="openIconModalBtn" style="flex:1;">
-            <i class="fas fa-square-root-variable" id="selectedIconPreview"></i> Cambiar logo
+            <i class="fas fa-square-root-variable" id="selectedIconPreview"></i> <span id="iconBtnLabel">Cambiar logo</span>
           </button>
           <button class="btn btn-secondary" id="saveSubjectBtn" style="width: auto; padding: 10px 20px;"><i class="fas fa-plus"></i></button>
         </div>
@@ -2776,13 +2779,136 @@ html.sw-auto-hidden #appSwitcher{transform:translateY(-135%)}
   var PIN_KEY = 'gtu_notebook_security_pin_v1';
 
   var availableIcons = [
-    'fa-square-root-variable', 'fa-calculator', 'fa-pi', 'fa-infinity', 'fa-percent', 'fa-chart-pie', 'fa-chart-line', 'fa-compass-drafting',
-    'fa-atom', 'fa-flask', 'fa-dna', 'fa-microscope', 'fa-stethoscope', 'fa-heart-pulse', 'fa-leaf', 'fa-seedling', 'fa-bone', 'fa-pills',
-    'fa-landmark', 'fa-book-open-reader', 'fa-book', 'fa-graduation-cap', 'fa-feather', 'fa-scroll', 'fa-globe', 'fa-language', 'fa-comments', 'fa-scale-balanced', 'fa-gavel',
-    'fa-laptop-code', 'fa-microchip', 'fa-terminal', 'fa-database', 'fa-network-wired', 'fa-robot', 'fa-gamepad', 'fa-mobile-screen', 'fa-cube',
-    'fa-palette', 'fa-music', 'fa-camera', 'fa-film', 'fa-guitar', 'fa-masks-theater', 'fa-brush', 'fa-pencil', 'fa-shapes',
-    'fa-shield-halved', 'fa-brain', 'fa-lightbulb', 'fa-briefcase', 'fa-clock', 'fa-puzzle-piece', 'fa-trophy', 'fa-star', 'fa-bookmark', 'fa-medal', 'fa-fire'
+    // Matemáticas
+    'fa-square-root-variable', 'fa-calculator', 'fa-infinity', 'fa-percent', 'fa-chart-pie', 'fa-chart-line', 'fa-chart-simple', 'fa-compass-drafting', 'fa-ruler-combined', 'fa-shapes', 'fa-cube', 'fa-draw-polygon',
+    // Ciencias
+    'fa-atom', 'fa-flask', 'fa-dna', 'fa-microscope', 'fa-vial', 'fa-magnet', 'fa-bolt', 'fa-temperature-half', 'fa-moon', 'fa-satellite-dish', 'fa-rocket', 'fa-mountain', 'fa-earth-americas', 'fa-map', 'fa-droplet',
+    // Salud y naturaleza
+    'fa-stethoscope', 'fa-heart-pulse', 'fa-bone', 'fa-pills', 'fa-syringe', 'fa-tooth', 'fa-lungs', 'fa-eye', 'fa-apple-whole', 'fa-utensils', 'fa-leaf', 'fa-seedling', 'fa-tree', 'fa-paw', 'fa-fish', 'fa-bug', 'fa-virus', 'fa-dumbbell', 'fa-person-running', 'fa-futbol',
+    // Humanidades e idiomas
+    'fa-landmark', 'fa-building-columns', 'fa-monument', 'fa-book-open-reader', 'fa-book', 'fa-book-atlas', 'fa-graduation-cap', 'fa-feather', 'fa-pen-nib', 'fa-scroll', 'fa-newspaper', 'fa-quote-left', 'fa-spell-check', 'fa-globe', 'fa-language', 'fa-comments', 'fa-church', 'fa-people-group', 'fa-scale-balanced', 'fa-gavel', 'fa-chalkboard-user',
+    // Tecnología
+    'fa-laptop-code', 'fa-code', 'fa-microchip', 'fa-terminal', 'fa-database', 'fa-server', 'fa-network-wired', 'fa-cloud', 'fa-robot', 'fa-gamepad', 'fa-mobile-screen', 'fa-keyboard', 'fa-sitemap', 'fa-shield-halved', 'fa-gear', 'fa-wrench', 'fa-hammer', 'fa-car', 'fa-plane', 'fa-truck',
+    // Arte
+    'fa-palette', 'fa-music', 'fa-guitar', 'fa-drum', 'fa-microphone', 'fa-headphones', 'fa-camera', 'fa-film', 'fa-video', 'fa-masks-theater', 'fa-brush', 'fa-pencil', 'fa-pen-ruler',
+    // Negocios y generales
+    'fa-coins', 'fa-money-bill-trend-up', 'fa-briefcase', 'fa-handshake', 'fa-bullseye', 'fa-diagram-project', 'fa-magnifying-glass', 'fa-list-check', 'fa-clipboard-list', 'fa-brain', 'fa-lightbulb', 'fa-clock', 'fa-puzzle-piece', 'fa-trophy', 'fa-star', 'fa-bookmark', 'fa-medal', 'fa-fire'
   ];
+
+  // ===== Sugerencia automática de logo según el nombre de la materia =====
+  // Cada regla: [palabras que inician una palabra del nombre, ícono]. La primera que coincide gana.
+  var ICON_RULES = [
+    [['educacion fisica','deporte','gimnasia','atletismo','entrenamiento','acondicionamiento'], 'fa-dumbbell'],
+    [['futbol','basquet','voleibol','beisbol'], 'fa-futbol'],
+    [['bases de datos','base de datos','sql','mongodb'], 'fa-database'],
+    [['sistemas operativos','linux','terminal','comandos'], 'fa-terminal'],
+    [['programacion','programar','software','codigo','algoritm','python','javascript','java ','html','computacion','informatica','desarrollo web','web','app'], 'fa-laptop-code'],
+    [['redes','telecom','internet','conectividad'], 'fa-network-wired'],
+    [['ciberseg','seguridad inform','hacking'], 'fa-shield-halved'],
+    [['inteligencia artificial','machine learning','robotica','mecatronica','automatiz'], 'fa-robot'],
+    [['electronica','circuito','arduino','hardware','microcontrol'], 'fa-microchip'],
+    [['electricidad','electromagnet','energia'], 'fa-bolt'],
+    [['calculo','derivad','integral','limites','analisis matem'], 'fa-infinity'],
+    [['estadistica','probabilidad','analisis de datos'], 'fa-chart-pie'],
+    [['geometria','trigonometria','dibujo tecnico','topografia'], 'fa-compass-drafting'],
+    [['matemat','algebra','aritmetic','numeric','logica','pensamiento matem'], 'fa-square-root-variable'],
+    [['termodinamica','calor'], 'fa-temperature-half'],
+    [['fisic','mecanica','dinamica','optica','ondas','cinematica'], 'fa-atom'],
+    [['farmaco','farmacia','toxicolog'], 'fa-pills'],
+    [['quimic','laboratorio'], 'fa-flask'],
+    [['microbiolog','histolog','parasitolog'], 'fa-microscope'],
+    [['biolog','genetica','celula','evolucion','bioquimica'], 'fa-dna'],
+    [['anatomia','osteolog','traumatolog'], 'fa-bone'],
+    [['fisiolog','cardiolog'], 'fa-heart-pulse'],
+    [['odontolog','dental'], 'fa-tooth'],
+    [['medicin','enfermeria','salud','clinic','primeros auxilios','patolog'], 'fa-stethoscope'],
+    [['nutricion','alimentos','dietetica'], 'fa-apple-whole'],
+    [['cocina','gastronomia','culinaria','reposteria','panaderia'], 'fa-utensils'],
+    [['veterinaria','zoolog','animales','fauna'], 'fa-paw'],
+    [['agricultura','agronomia','agropecuaria','cultivo'], 'fa-seedling'],
+    [['ecolog','ambient','sustentab','botanica','plantas','forestal'], 'fa-leaf'],
+    [['geografia','cartografia','territorio'], 'fa-earth-americas'],
+    [['geologia','mineralog','sismolog'], 'fa-mountain'],
+    [['astronomia','cosmos','universo','astrofisica'], 'fa-moon'],
+    [['historia','prehistoria','civilizacion','arqueolog'], 'fa-landmark'],
+    [['civica','civismo','ciudadania','politica','gobierno','constitucion','democracia'], 'fa-building-columns'],
+    [['derecho','leyes','legislacion','juridic','penal','amparo'], 'fa-gavel'],
+    [['etica','valores','moral','deontolog'], 'fa-scale-balanced'],
+    [['filosofia','pensamiento critico','logica filos'], 'fa-lightbulb'],
+    [['psicolog','conducta','neurolog','cognitiv','emocional'], 'fa-brain'],
+    [['sociolog','antropolog','humanidades','comunidad','cultura'], 'fa-people-group'],
+    [['religion','teolog','biblia'], 'fa-church'],
+    [['lengua extranjera','ingles','english','frances','aleman','italiano','portugues','japones','chino','coreano','idioma','traduccion'], 'fa-language'],
+    [['literatura','poesia','narrativa','redaccion','escritura','taller literario'], 'fa-feather'],
+    [['espanol','lengua','gramatica','ortografia','comunicacion','semantica'], 'fa-spell-check'],
+    [['lectura','comprension lectora','biblioteca'], 'fa-book-open-reader'],
+    [['periodismo','prensa','medios'], 'fa-newspaper'],
+    [['guitarra','ukelele','bajo electrico'], 'fa-guitar'],
+    [['musica','canto','coro','solfeo','armonia','instrumento','banda'], 'fa-music'],
+    [['teatro','actuacion','drama','expresion corporal','danza','baile'], 'fa-masks-theater'],
+    [['fotograf'], 'fa-camera'],
+    [['cine','video','audiovisual','animacion','edicion'], 'fa-film'],
+    [['diseno','arquitectura','urbanismo','planos'], 'fa-pen-ruler'],
+    [['arte','artes','dibujo','pintura','plastica','escultura','ilustracion'], 'fa-palette'],
+    [['construccion','carpinteria','herreria','obra'], 'fa-hammer'],
+    [['mecanica automotriz','automotriz','vehiculos'], 'fa-car'],
+    [['taller','mantenimiento','reparacion'], 'fa-wrench'],
+    [['ingenieria','procesos','industrial','manufactura','produccion'], 'fa-gear'],
+    [['economia','finanzas','contabilidad','fiscal','impuestos','costos','banca'], 'fa-coins'],
+    [['mercadotecnia','marketing','ventas','publicidad','comercio'], 'fa-bullseye'],
+    [['recursos humanos','liderazgo','trabajo en equipo','negociacion'], 'fa-handshake'],
+    [['administracion','negocios','empresa','emprend','gestion','direccion','organizacion'], 'fa-briefcase'],
+    [['proyecto','planeacion','planificacion'], 'fa-diagram-project'],
+    [['investigacion','metodolog','tesis','seminario','innovacion'], 'fa-magnifying-glass'],
+    [['logistica','transporte','distribucion'], 'fa-truck'],
+    [['turismo','hoteleria','viajes','aviacion'], 'fa-plane'],
+    [['tutoria','orientacion','desarrollo personal','habilidades','vida saludable','proyecto de vida'], 'fa-lightbulb'],
+    [['tecnologia','tics','tic ','digital','computo','ofimatica','paqueteria'], 'fa-microchip'],
+    [['ciencias','naturales','experimental'], 'fa-flask']
+  ];
+  var DEFAULT_ICON = 'fa-square-root-variable';
+
+  function normText(t){ return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function suggestIcon(name){
+    var n = ' ' + normText(name);
+    if(n.trim() === '') return '';
+    for(var i = 0; i < ICON_RULES.length; i++){
+      var keys = ICON_RULES[i][0];
+      for(var k = 0; k < keys.length; k++){
+        if(n.indexOf(' ' + keys[k]) !== -1) return ICON_RULES[i][1];
+      }
+    }
+    return '';
+  }
+  // Los íconos sugeridos también deben poder elegirse a mano
+  ICON_RULES.forEach(function(r){ if(availableIcons.indexOf(r[1]) === -1) availableIcons.push(r[1]); });
+
+  // Detecta íconos que Font Awesome no pinta (nombre inexistente / versión sin ese ícono) para no mostrar cuadros vacíos
+  var iconCheckCache = {}, faBaseOk = false;
+  function probeIcon(cls){
+    var el = document.createElement('i');
+    el.className = 'fas ' + cls;
+    el.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:-9999px';
+    document.body.appendChild(el);
+    var c = '';
+    try { c = window.getComputedStyle(el, '::before').content; } catch(e) { c = ''; }
+    document.body.removeChild(el);
+    return !!c && c !== 'none' && c !== 'normal' && c !== '""' && c !== "''";
+  }
+  function iconWorks(cls){
+    if(!cls) return false;
+    if(!faBaseOk){ faBaseOk = probeIcon('fa-book'); if(!faBaseOk) return true; } // si la hoja de estilos aún no carga (sin internet), no filtrar
+    if(!(cls in iconCheckCache)) iconCheckCache[cls] = probeIcon(cls);
+    return iconCheckCache[cls];
+  }
+  // Ícono final de una materia: el guardado si funciona; si no, uno sugerido por su nombre; si no, un libro
+  function resolveIcon(sub){
+    sub = sub || {};
+    if(sub.icon && iconWorks(sub.icon)) return sub.icon;
+    var sug = suggestIcon(sub.name);
+    if(sug && iconWorks(sug)) return sug;
+    return 'fa-book';
+  }
 
   var defaultSubjects = [
     { id: 'matematicas', name: 'Matemáticas', icon: 'fa-square-root-variable' },
@@ -3420,15 +3546,39 @@ html.sw-auto-hidden #appSwitcher{transform:translateY(-135%)}
     }
   });
 
+  var iconManual = false;
+  function updateIconLabel(){
+    var lbl = document.getElementById('iconBtnLabel');
+    if(!lbl) return;
+    var sug = suggestIcon(newSubjectInput.value);
+    lbl.textContent = (!iconManual && sug && sug === selectedIconValue) ? 'Logo sugerido · toca para cambiar' : 'Cambiar logo';
+  }
   function renderIconsModal(){
     var html = '';
-    availableIcons.forEach(function(icon){
-      var isSelected = (icon === selectedIconValue) ? ' selected' : '';
-      html += '<button class="icon-option-btn' + isSelected + '" onclick="selectIcon(\'' + icon + '\')"><i class="fas ' + icon + '"></i></button>';
+    var sug = suggestIcon(newSubjectInput.value);
+    var list = availableIcons.filter(function(i){ return iconWorks(i) || i === selectedIconValue; });
+    if(sug && iconWorks(sug)) list = [sug].concat(list.filter(function(i){ return i !== sug; }));
+    list.forEach(function(icon){
+      var cls = 'icon-option-btn' + (icon === selectedIconValue ? ' selected' : '') + ((sug && icon === sug) ? ' suggested' : '');
+      html += '<button class="' + cls + '" onclick="selectIcon(\'' + icon + '\', true)"><i class="fas ' + icon + '"></i></button>';
     });
     iconsGridContainer.innerHTML = html;
   }
-  window.selectIcon = function(icon){ selectedIconValue = icon; selectedIconPreview.className = 'fas ' + icon; iconModal.classList.remove('active'); };
+  window.selectIcon = function(icon, manual){
+    selectedIconValue = icon; iconManual = !!manual;
+    selectedIconPreview.className = 'fas ' + icon;
+    updateIconLabel();
+    iconModal.classList.remove('active');
+  };
+  // Al escribir el nombre de la materia, el logo se sugiere solo (hasta que elijas uno a mano)
+  newSubjectInput.addEventListener('input', function(){
+    if(iconManual) return;
+    var sug = suggestIcon(newSubjectInput.value);
+    var icon = (sug && iconWorks(sug)) ? sug : (newSubjectInput.value.trim() ? 'fa-book' : DEFAULT_ICON);
+    selectedIconValue = icon;
+    selectedIconPreview.className = 'fas ' + icon;
+    updateIconLabel();
+  });
   openIconModalBtn.addEventListener('click', function(){ renderIconsModal(); iconModal.classList.add('active'); });
   closeIconModalBtn.addEventListener('click', function(){ iconModal.classList.remove('active'); });
 
@@ -3573,7 +3723,7 @@ html.sw-auto-hidden #appSwitcher{transform:translateY(-135%)}
 
       html += '<div class="subject-card">';
       html += '<div class="subject-main-click" onclick="openSubject(\'' + sub.id + '\')">';
-      html += '<div class="subject-icon"><i class="fas ' + (sub.icon || 'fa-book') + '"></i></div>';
+      html += '<div class="subject-icon"><i class="fas ' + resolveIcon(sub) + '"></i></div>';
       html += '<span class="subject-name">' + escapeHtml(sub.name) + '</span>';
       html += '<span class="subject-badge">' + badgeText + '</span>';
       html += '</div>';
@@ -3627,14 +3777,14 @@ html.sw-auto-hidden #appSwitcher{transform:translateY(-135%)}
 
     if(editingSubjectId){
       var sub = subs.find(function(s){ return s.id === editingSubjectId; });
-      if(sub){ sub.name = name; sub.icon = selectedIconValue; }
+      if(sub){ sub.name = name; sub.icon = iconWorks(selectedIconValue) ? selectedIconValue : resolveIcon({ name: name }); }
       saveSubjects(subs);
       cancelEditingSubject();
     } else {
       var id = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, '_') + '_' + Date.now();
-      subs.push({ id: id, name: name, icon: selectedIconValue });
+      subs.push({ id: id, name: name, icon: iconWorks(selectedIconValue) ? selectedIconValue : resolveIcon({ name: name }) });
       saveSubjects(subs);
-      newSubjectInput.value = '';
+      newSubjectInput.value = ''; selectIcon(DEFAULT_ICON);
     }
     renderSubjects();
   });
@@ -3646,7 +3796,7 @@ html.sw-auto-hidden #appSwitcher{transform:translateY(-135%)}
   };
 
   window.promptEditSubject = function(id){
-    var s0 = getSubjects().find(function(s){ return s.id === id; }) || {}, name = s0.name || '', icon = s0.icon || 'fa-book';
+    var s0 = getSubjects().find(function(s){ return s.id === id; }) || {}, name = s0.name || '', icon = resolveIcon(s0);
     pendingActionType = 'edit_subject'; pendingActionData = { id: id, name: name, icon: icon };
     actionPinInput.value = ''; actionPinPromptText.textContent = 'Ingresa tu código PIN para editar la materia:';
     actionPinModal.classList.add('active'); setTimeout(function(){ actionPinInput.focus(); }, 50);
@@ -3683,7 +3833,7 @@ html.sw-auto-hidden #appSwitcher{transform:translateY(-135%)}
       } else if(pendingActionType === 'edit_subject'){
         editingSubjectId = pendingActionData.id;
         newSubjectInput.value = pendingActionData.name;
-        selectIcon(pendingActionData.icon);
+        selectIcon(pendingActionData.icon, true);
         subjectFormTitle.innerHTML = '<i class="fas fa-pen-to-square"></i> Editar materia';
         saveSubjectBtn.innerHTML = '<i class="fas fa-check"></i>';
         cancelEditSubjectBtn.style.display = 'flex';
